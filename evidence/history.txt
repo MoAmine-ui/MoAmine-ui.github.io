@@ -1,0 +1,23 @@
+*   7ec476e Resolve pen specification conflict retaining finish and inspection
+|\  
+| * ee91f0e Specify ink flow inspection
+* | f51cba9 Specify gold finish
+|/  
+* b56972a Define pen practice baseline
+*   01dc8fc Merge vegan pancake recipe
+|\  
+| * 691692e Replace egg and dairy with plant ingredients
+|/  
+* 4939bc1 Add chocolate chips
+* f9963df Record basic pancake recipe
+* 190e27d Capture Pygame surfaces from tested branch sources
+| * 0ed74af Change AMINE'S CAR GAME to AMINE'S CAR GAME 2026
+|/  
+| * 07457d2 Change (0, 150, 0) to (20, 85, 180)
+|/  
+| * e784c70 Change self.speed = 3 to self.speed = 6
+|/  
+* bc58009 Resolve PNG paths, cap menu FPS and keep best score across iterative restarts
+* 67927dc Preserve supplied Pygame submission credited to Mohamed Amine Ben Ameur
+* c0bf750 Initial commit
+
