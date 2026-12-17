@@ -68,7 +68,7 @@ class Road:
         pass
 
     def draw(self, screen):
-        screen.fill((0, 150, 0))
+        screen.fill((20, 85, 180))
         pygame.draw.rect(screen, (100, 100, 100), (WIDTH / 2 - ROAD_WIDTH / 2, 0, ROAD_WIDTH, HEIGHT))
         pygame.draw.rect(screen, (255, 255, 255), (WIDTH / 2 - MARK_WIDTH / 2, 0, MARK_WIDTH, HEIGHT))
         pygame.draw.rect(screen, (255, 255, 255), (WIDTH / 2 - ROAD_WIDTH / 2 + MARK_WIDTH * 2, 0, MARK_WIDTH, HEIGHT))
@@ -122,7 +122,7 @@ class Game:
         waiting = True
 
         while waiting:
-            SCREEN.fill((0, 150, 0))
+            SCREEN.fill((20, 85, 180))
 
             title = self.font.render("AMINE'S CAR GAME", True, (255, 255, 255))
             text = self.font.render("Press SPACE to Start", True, (255, 255, 255))
