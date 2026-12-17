@@ -1,0 +1,14 @@
+test_completion_and_serials (test_line.Tests.test_completion_and_serials) ... ok
+test_config (test_line.Tests.test_config) ... ok
+test_final_rejection (test_line.Tests.test_final_rejection) ... ok
+test_limits (test_line.Tests.test_limits) ... ok
+test_missing_component_capacity_watchdog (test_line.Tests.test_missing_component_capacity_watchdog) ... ok
+test_mock_write (test_line.Tests.test_mock_write) ... ok
+test_oee (test_line.Tests.test_oee) ... ok
+test_repeatability (test_line.Tests.test_repeatability) ... ok
+test_stop_fault_recovery (test_line.Tests.test_stop_fault_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.026s
+
+OK
