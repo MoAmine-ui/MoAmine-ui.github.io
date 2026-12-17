@@ -45,7 +45,7 @@ class EnemyCar:
     def __init__(self, image_path):
         self.image = pygame.transform.rotate(pygame.image.load(str(Path(__file__).parent / "original" / image_path)), -90)
         self.rect = self.image.get_rect()
-        self.speed = 3
+        self.speed = 6
         self.reset_position()
 
     def reset_position(self):
