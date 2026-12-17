@@ -124,7 +124,7 @@ class Game:
         while waiting:
             SCREEN.fill((0, 150, 0))
 
-            title = self.font.render("AMINE'S CAR GAME", True, (255, 255, 255))
+            title = self.font.render("AMINE'S CAR GAME 2026", True, (255, 255, 255))
             text = self.font.render("Press SPACE to Start", True, (255, 255, 255))
 
             SCREEN.blit(title, (130, 300))
