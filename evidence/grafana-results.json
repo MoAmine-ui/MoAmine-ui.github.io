@@ -1,0 +1,139 @@
+{
+  "range_utc": [
+    "2026-12-18T13:07:11.747Z",
+    "2026-12-18T13:08:18.866Z"
+  ],
+  "influx_rows": 67,
+  "fields": [
+    "temperature",
+    "state",
+    "components",
+    "rejected",
+    "assembled",
+    "scrap",
+    "finished",
+    "availability",
+    "performance",
+    "quality",
+    "oee"
+  ],
+  "panels": {
+    "Drive temperature": [
+      {
+        "field": "temperature",
+        "labels": {
+          "line": "L01"
+        },
+        "last": 56.6
+      }
+    ],
+    "Machine state": [
+      {
+        "field": "state",
+        "labels": {
+          "line": "L01"
+        },
+        "last": "Standby"
+      }
+    ],
+    "Packed this batch": [
+      {
+        "field": "finished",
+        "labels": {
+          "line": "L01"
+        },
+        "last": 40
+      }
+    ],
+    "Production and rejects": [
+      {
+        "field": "assembled",
+        "labels": {
+          "line": "L01"
+        },
+        "last": 42
+      },
+      {
+        "field": "components",
+        "labels": {
+          "line": "L01"
+        },
+        "last": 200
+      },
+      {
+        "field": "finished",
+        "labels": {
+          "line": "L01"
+        },
+        "last": 40
+      },
+      {
+        "field": "rejected",
+        "labels": {
+          "line": "L01"
+        },
+        "last": 20
+      },
+      {
+        "field": "scrap",
+        "labels": {
+          "line": "L01"
+        },
+        "last": 2
+      }
+    ],
+    "OEE and factors": [
+      {
+        "field": "availability",
+        "labels": {
+          "line": "L01"
+        },
+        "last": 0.8253968253968254
+      },
+      {
+        "field": "oee",
+        "labels": {
+          "line": "L01"
+        },
+        "last": 0.6349206349206349
+      },
+      {
+        "field": "performance",
+        "labels": {
+          "line": "L01"
+        },
+        "last": 0.8076923076923077
+      },
+      {
+        "field": "quality",
+        "labels": {
+          "line": "L01"
+        },
+        "last": 0.9523809523809523
+      }
+    ],
+    "Seconds by state": [
+      {
+        "field": "_value",
+        "labels": {
+          "state": "Productive"
+        },
+        "last": 51
+      },
+      {
+        "field": "_value",
+        "labels": {
+          "state": "Standby"
+        },
+        "last": 8
+      },
+      {
+        "field": "_value",
+        "labels": {
+          "state": "Unscheduled Downtime"
+        },
+        "last": 8
+      }
+    ]
+  }
+}

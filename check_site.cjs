@@ -6,7 +6,7 @@ const {chromium}=require('playwright'),assert=require('node:assert')
  const base=process.argv[2]||'http://127.0.0.1:8765/'
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
- for(const name of ['index','game','game1','game2','game3','line','versions','docs','homework']){
+ for(const name of ['index','game','game1','game2','game3','line','versions','docs','homework','monitor']){
   const res=await p.goto(base+name+'.html')
   assert.equal(res.status(),200)
   for(const width of [390,768,1360]){
@@ -24,6 +24,14 @@ const {chromium}=require('playwright'),assert=require('node:assert')
    assert.equal(await p.textContent('#action'),'Restart')
    await p.keyboard.press('r')
    assert(await p.evaluate(()=>lives===3&&state==='playing'))
+  }
+  if(name==='monitor'){
+   await p.click('#incident')
+   assert.equal(await p.textContent('#phase'),'Unscheduled Downtime')
+   assert((await p.textContent('#total')).includes('8 packed'))
+   await p.click('#playback')
+   await p.waitForTimeout(1200)
+   assert.equal(await p.textContent('#playback'),'Pause')
   }
   if(name==='line'){
    await p.click('[data-c="reset"]');await p.click('[data-c="start"]')

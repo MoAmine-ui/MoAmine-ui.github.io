@@ -3,7 +3,7 @@ from pathlib import Path
 from html import escape
 root = Path(__file__).parent
 repo = 'https://github.com/MoAmine-ui/MoAmine-ui.github.io/'
-pages = dict(index='Home',game='Pygame',line='Production line',versions='Versions',homework='Homework',docs='Docs')
+pages = dict(index='Home',game='Pygame',line='Production line',monitor='Grafana',versions='Versions',homework='Homework',docs='Docs')
 branches = ['game-baseline','v1-double-speed','v2-background-colour','v3-year-2026']
 names = ['Original','Double speed','Blue roadside','2026 title']
 notes = ['Three lives, two lanes and an opponent that accelerates every ten points.',
@@ -30,7 +30,7 @@ weeks=[
  ('01','Project portfolio','Explore two projects and their source files.','index.html#projects'),
  ('02','Game versions','Compare independent changes to the same Pygame baseline.','versions.html'),
  ('04','Golden Pen merge','Inspect a resolved Git conflict and the separate pancake exercise.','homework.html#merge'),
- ('05','Grafana dashboard','Review the six panels and the steps for live verification.','homework.html#monitoring'),
+ ('05','Grafana dashboard','Replay the timed fault and inspect the six Grafana panels.','homework.html#monitoring'),
  ('06','Define a product','Follow an ink marker from components to packaging.','homework.html#product')]
 weeklinks=''.join(f'<a class="week" href="{url}"><small>WEEK {num}</small><strong>{name}</strong><span>{desc}</span><b>↗</b></a>' for num,name,desc,url in weeks)
 road="""<div class="road" aria-hidden="true"><div class="asphalt"></div><img src="original/car.png" alt=""><img src="original/otherCar.png" alt=""></div>"""
@@ -66,19 +66,36 @@ cards=''.join(f"""<article><img src="evidence/{b}.png" alt="{name} Pygame captur
 <a href="{play(i)}">Play this build →</a><a href="{repo}blob/{b}/game.py">Python source ↗</a><a href="{repo}tree/{b}">Branch ↗</a><a href="{repo}commits/{b}">Commit history ↗</a></article>""" for i,(name,b) in enumerate(zip(names,branches)))
 page('versions','Version control',f"""<section><small>WEEK 02 / GIT</small><h1>Four builds<span>.</span></h1><p>Each variation starts from the same corrected game. Select a build to play it or inspect its independent history.</p><div class="grid">{cards}</div></section><section><h2>Branch history</h2><pre>{escape((root/'evidence/history.txt').read_text(encoding='utf8'))}</pre></section>""")
 panel=(root/'panel.html').read_text(encoding='utf8').replace('<div class="plant">','<div class="factory"><canvas width="940" height="278" id="machine" aria-label="Animated component feeds, quality checks, assembly and packaging"></canvas></div><div class="plant">')
-page('line','Ink marker production line',panel+"""<section><h2>Try a blocked feed</h2><p>Set Reservoir defects to 100%, select Reset &amp; apply and start. Watch the other buffers fill. Restore Reservoir to 9% and reset to resume normal operation. A fault requires Clear fault before Start.</p><p><a href="docs.html">Run the local Python backend →</a> &nbsp; <a href="homework.html#monitoring">Explore the dashboard design →</a></p></section><script src="factory.js"></script><script src="app.js"></script>""")
+page('line','Ink marker production line',panel+"""<section><h2>Try a blocked feed</h2><p>Set Reservoir defects to 100%, select Reset &amp; apply and start. Watch the other buffers fill. Restore Reservoir to 9% and reset to resume normal operation. A fault requires Clear fault before Start.</p><p><a href="docs.html">Run the local Python backend →</a> &nbsp; <a href="monitor.html">Replay the Grafana test →</a></p></section><script src="factory.js"></script><script src="app.js"></script>""")
 page('homework','Weekly homework',f"""<section><small>ADVANCED PROGRAMMING / 2026</small><h1>Coursework<span>.</span></h1>{weeklinks}</section>
 <section id="merge"><small>WEEK 04</small><h2>Golden Pen · practice merge</h2><p>The course schedule names the exercise. Its full instructions remain unconfirmed. In this practice run, pen-finish changed the finish and pen-qc added an ink flow test on the same line. Resolving the conflict kept both changes.</p>
 <pre>pen-finish  →  gold finish   ┐
                              ├─ 7ec476e  Gold finish + ink flow test
 pen-qc      →  ink flow test ┘</pre><a href="{repo}commit/7ec476e">Inspect the merge ↗</a>
 <h3>Pancake recipe</h3><p>The master branch added chocolate chips. A vegan branch replaced milk and egg. After merging, the deleted recipe was recovered with <code>git restore pancakes.txt</code>.</p><a href="{repo}commit/01dc8fc">Recipe merge ↗</a> · <a href="{repo}blob/main/pancakes.txt">Final recipe ↗</a></section>
-<section id="monitoring"><small>WEEK 05</small><h2>Industrial monitoring</h2><p>Python samples the line once per second. InfluxDB stores the measurements. Grafana queries them with Flux for six panels covering temperature, machine state, finished units, production and rejects, OEE and time by state.</p><p>The configuration passed schema checks. Live Docker testing and a Grafana screenshot are pending.</p><a href="{repo}blob/main/monitoring/marker.json">Dashboard JSON ↗</a> · <a href="docs.html">Setup guide →</a></section>
+<section id="monitoring"><small>WEEK 05</small><h2>Industrial monitoring</h2><p>Python samples the line once per second. InfluxDB stores the measurements. Grafana queries them with Flux for six panels covering temperature, machine state, finished units, production and rejects, OEE and time by state.</p><p>The live Windows test returned all eleven fields and six Grafana queries. <a href="monitor.html">Replay the recorded batch →</a></p><a href="{repo}blob/main/monitoring/marker.json">Dashboard JSON ↗</a> · <a href="docs.html">Setup guide →</a></section>
 <section id="product"><small>WEEK 06</small><h2>Define a product</h2><div class="duo"><img src="marker.svg" alt="Marker assembly drawing"><p>The barrel houses the ink reservoir. The porous tip draws ink by capillary action, and the cap limits drying. Independent queues preserve accepted parts while a faulty part is replaced. Final inspection rejects uneven ink flow, tip misalignment and loose caps before packaging.<br><br><a href="line.html">Open the production line →</a></p></div></section>""")
 page('docs','Engineering notes',f"""<section><small>TECHNICAL DOCUMENTATION</small><h1>Engineering notes<span>.</span></h1><div class="actions"><a class="cta" href="{repo}archive/refs/heads/main.zip">Download Python project ↓</a><a href="{repo}">Repository ↗</a></div>
 <h2>Local Python HMI</h2><p>Extract the archive, open PowerShell in the folder containing server.py and run these commands. The backend uses the Python standard library.</p><pre>python -m unittest -v
 python server.py</pre><p>Open http://127.0.0.1:8765/ and check for the Python label. The public browser demo uses a separate JavaScript simulation.</p><img class="shot" src="evidence/hmi.png" alt="Captured Python HMI during a marker batch"></section>
 <section><h2>Efficiency and traceability</h2><p>Availability divides running seconds by planned seconds, including stops after Start. Performance compares assemblies to one per running second. Quality divides packed units by assemblies. Multiplying the three gives OEE. The seeded acceptance run packed 40 markers in 52 seconds for 76.92% OEE.</p><p>Export the trace before Reset. Each marker references its four part records. The batch UUID keeps serials distinct across runs.</p>
-<h2>InfluxDB and Grafana</h2><p>With Docker Desktop running, follow the <a href="{repo}blob/main/README.md">Windows guide</a>. Run setup_env.py once, then start Compose and the server. In a second terminal run verify_live.py while producing markers.</p><a href="{repo}blob/main/PROJECT_STATUS.md">Test evidence and limitations ↗</a></section>
+<h2>InfluxDB and Grafana</h2><p>The Windows lab ran InfluxDB 2.7.11 and Grafana 11.0.0 on loopback. Run <code>python run_windows.py</code> from the extracted source, then <code>python verify_live.py</code> in a second terminal. <a href="monitor.html">Review the six verified panels</a> or open the <a href="{repo}blob/main/README.md">Windows guide</a>. Docker Compose is a separate, untested launch option.</p><a href="{repo}blob/main/PROJECT_STATUS.md">Test evidence and limitations ↗</a></section>
 <section><h2>Sources and credits</h2><p><a href="https://advancedprogrammingsrh.github.io/production-line.html">SRH production line</a> · <a href="https://advancedprogrammingsrh.github.io/version-control.html">Git lesson</a> · <a href="https://hamza25aamir-sudo.github.io/hamza25aamir.github.io/index.html">Hamza Aamir’s portfolio</a></p><p>Codex generated the simulation, website, browser adaptation, tests and documentation. The supplied Pygame README credits Mohamed Amine Ben Ameur. Original files remain available in <a href="{repo}tree/main/original">the archive</a>.</p></section>""")
 
+
+# Preserve a portable view of the measured batch. The browser never receives a token.
+import csv, json
+with (root/'evidence/marker-run.csv').open() as stream:
+    samples=list(csv.DictReader(stream))
+page('monitor','Grafana evidence',f"""
+<section><small>WEEK 05 / 18 DEC 2026 / RECORDED DATA</small><h1>Inside a fault<span>.</span></h1>
+<p>Python sent eleven fields to InfluxDB. Grafana read the same batch through six panels. Replay the 67 measured samples from this run. The public page has no connection to the local database.</p>
+<div class="console"><div class="row"><strong id="phase" aria-live="polite"></strong><span id="clock"></span></div>
+<svg viewBox="0 0 650 135" width="100%" role="img" aria-label="Temperature drops during the jam, then recovers. The packed count pauses at eight."><g id="plot"></g><line id="cursor" y1="0" y2="135" stroke="white" stroke-width="2"/></svg>
+<div class="row"><button id="playback">Play</button><button id="incident">Jump to fault</button><input id="seek" type="range" min="0" max="{len(samples)-1}" value="0" aria-label="Sample" style="flex:1;min-width:100px"></div>
+<div class="row"><strong style="color:#ffb18e" id="degrees"></strong><strong style="color:#85e1c7" id="total"></strong><strong id="eff"></strong></div></div>
+<h2>What changed?</h2><p>The jam held output at eight markers for eight sampled seconds. Clearing the fault returned the machine to Standby. After restart the line reached 40 good markers in 63 planned seconds. The no-stop comparison took 52 seconds. OEE fell from 76.92% to 63.49%.</p>
+<a href="evidence/grafana.png"><img src="evidence/grafana.png" alt="Grafana capture showing 40 finished markers, 63.5% OEE and eight downtime samples"></a>
+<p>The pie chart counts snapshots across the full recording. It includes idle samples before and after the batch. The last production tick changes the state to Standby before sampling, so 51 Productive samples correspond to 52 running ticks.</p>
+<div class="actions"><a href="evidence/marker-run.csv" download>Download the measurements ↓</a><a href="evidence/grafana-results.json">Grafana query results</a><a href="evidence/fault.png">HMI alarm capture</a><a href="docs.html">Run locally →</a></div></section>
+<script id="measured" type="application/json">{json.dumps(samples)}</script><script src="replay.js"></script>""")

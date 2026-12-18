@@ -59,10 +59,12 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
-        if self.path.split('?')[0] in ('/','/index.html','/app.js','/style.css','/game.html','/game1.html','/game2.html','/game3.html','/line.html','/homework.html','/docs.html','/versions.html','/play.js','/marker.svg','/original/car.png','/original/otherCar.png','/site.css','/factory.js'):
+        if self.path.split('?')[0] in ('/','/index.html','/monitor.html','/replay.js','/app.js','/style.css','/game.html','/game1.html','/game2.html','/game3.html','/line.html','/homework.html','/docs.html','/versions.html','/play.js','/marker.svg','/original/car.png','/original/otherCar.png','/site.css','/factory.js'):
             name = self.path.split('?')[0][1:] or 'line.html'
             kind = {'html':'text/html','js':'text/javascript','css':'text/css','png':'image/png','svg':'image/svg+xml'}[name.split('.')[-1]]
             return self.send((ROOT/name).read_bytes(),kind)
+        if self.path in ('/evidence/marker-run.csv','/evidence/grafana-results.json'):
+            return self.send((ROOT/self.path[1:]).read_bytes(),'text/csv' if self.path.endswith('.csv') else 'application/json')
         if self.path.startswith('/evidence/') and self.path[10:] in [p.name for p in (ROOT/'evidence').glob('*.png')]:
             return self.send((ROOT/self.path[1:]).read_bytes(),'image/png')
         with lock:
