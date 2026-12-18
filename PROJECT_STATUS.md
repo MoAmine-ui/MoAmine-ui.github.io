@@ -19,3 +19,7 @@
 ## Evidence
 
 See README for commands, evidence/tests.txt, evidence/game-tests.txt, evidence/history.txt and PNGs. The live browser test used Chrome after Edge failed to launch in the sandbox. GitHub initially denied writes. Installing the connector enabled publishing without replacing existing history.
+
+## Portfolio revision
+
+The portfolio now has a project homepage, four playable browser builds, a dedicated factory page, a Git comparison, weekly homework and documentation. The browser builds adapt the Python game to Canvas. The Python versions are included separately and preserve the original credit. Local Chrome automation tested all nine pages at three widths and exercised the four games, including forced collisions, restart, pause and controls. The new conveyor animation reads snapshot changes. The earlier report screenshots show the previous interface. Live Grafana and the original Golden Pen instructions are still pending.

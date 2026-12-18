@@ -1,7 +1,7 @@
 const {chromium}=require('playwright'),assert=require('assert');
 (async()=>{let b=await chromium.launch({channel:'chrome',headless:true});try{
 for(let url of process.argv.slice(2)){
-let p=await b.newPage({viewport:{width:1360,height:1000}});p.on('pageerror',e=>console.log(e));let res=await p.goto(url);console.log(url,res.status());p.setDefaultTimeout(5000)
+let p=await b.newPage({viewport:{width:1360,height:1000}});p.on('pageerror',e=>console.log(e));let res=await p.goto(url.endsWith('/')?url+'line.html':url);console.log(url,res.status());p.setDefaultTimeout(5000)
 let click=async c=>p.click('[data-c="'+c+'"]'), state=async t=>p.waitForFunction(t=>document.querySelector('#state').textContent===t,t)
 await p.fill('#target','12');await click('reset');await click('start');await state('Productive');await p.waitForTimeout(3300)
 await p.locator('.console').screenshot({path:url.includes('8765')?'hmi.png':'demo.png'})

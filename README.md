@@ -52,7 +52,7 @@ The original README credits Mohamed Amine Ben Ameur. Resolve the name discrepanc
     python -m pip install pygame==2.6.1
     python game.py
 
-Space starts, A/D or arrow keys steer. R restarts after three lives. For all versions use a full clone, since a ZIP contains a single branch.
+Space starts, A/D or arrow keys steer. R restarts after three lives. The main ZIP also contains version1.py, version2.py and version3.py, exported from the Git branches. Use a full clone to inspect branch ancestry.
 
     git clone https://github.com/MoAmine-ui/MoAmine-ui.github.io.git
     cd MoAmine-ui.github.io
@@ -68,6 +68,12 @@ Other branches are v1-double-speed and v3-year-2026. Each starts at game-baselin
 
 ## Verification and references
 
-For the optional browser checks install Node.js and Chrome, then run npm install --no-save playwright and node check.cjs http://127.0.0.1:8765/ https://moamine-ui.github.io/ with a disposable local batch. This test resets the batch. See evidence/ for captures and test logs. Run python -m compileall -q . for syntax checks.
+For the optional browser checks install Node.js and Chrome, then run npm install --no-save playwright and node check_site.cjs http://127.0.0.1:8765/ and node check_site.cjs https://moamine-ui.github.io/ with a disposable local batch. This test resets the batch. See evidence/ for captures and test logs. Run python -m compileall -q . for syntax checks.
 
 Course sources are the [production line](https://advancedprogrammingsrh.github.io/production-line.html), [Git lesson](https://advancedprogrammingsrh.github.io/version-control.html) and [module schedule](https://advancedprogrammingsrh.github.io/module.html). [Hamza Aamir’s example](https://hamza25aamir-sudo.github.io/hamza25aamir.github.io/index.html) informed navigation. Codex generated the new implementation, testing and documentation from the student brief. Earlier ChatGPT work was described but its source archive and hosted implementation were unavailable.
+
+## Portfolio pages
+
+[Play the browser game](https://moamine-ui.github.io/game.html) or open the [line](https://moamine-ui.github.io/line.html). The browser game uses Canvas and JavaScript with the supplied sprites. For native Pygame run python game.py or python version1.py, version2.py or version3.py. All four scripts share the original/ folder.
+
+Run python build_site.py after changing the page templates or panel.html. The script regenerates the nine site pages. Keep the existing evidence folder. The local server opens directly on the HMI at / and serves the portfolio at /index.html.

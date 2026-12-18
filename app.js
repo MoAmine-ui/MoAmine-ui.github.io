@@ -3,10 +3,6 @@ const repo='https://github.com/MoAmine-ui/MoAmine-ui.github.io/'
 const local=location.hostname==='127.0.0.1' && location.port==='8765'
 const kinds=['Body','Lid','Gasket','Loop']
 const reasons=[['crack','dent','diameter'],['thread damage','diameter'],['deformation','thickness'],['tear','length'],['misaligned lid','missing component','leak']]
-for(const [i,key] of ['game-baseline','v1-double-speed','v2-background-colour','v3-year-2026'].entries()){
- $('versions').insertAdjacentHTML('beforeend',`<article><img alt="Pygame capture for ${key}" src="evidence/${key}.png"><h3>${['Baseline','01 / Speed','02 / Colour','03 / Year'][i]}</h3>${['Original PNGs, corrected restart','6 instead of 3 pixels per frame','Blue roadside and menu','2026 on the start screen'][i]}<a data-path="tree/${key}">Branch ↗</a><a data-path="blob/${key}/game.py">Python source ↗</a><a data-path="commits/${key}">Commits ↗</a></article>`)
-}
-document.querySelectorAll('[data-path]').forEach(a=>a.href=repo+a.dataset.path)
 for(const k of [...kinds,'Assembly']){
  $('settings').insertAdjacentHTML('beforeend',`<label>${k} defect % <input type="number" min="0" max="100" value="${k==='Assembly'?8:9}" id="${k}"></label>`)
 }
@@ -57,8 +53,8 @@ function demo(c){
  }
  log(s.alarm||s.state)
 }
-function render(){
- document.querySelector('.plant').classList.toggle('on',s.state==='Productive')
+function render(){ observeLine(s);
+ document.querySelector('.factory').classList.toggle('on',s.state==='Productive');document.querySelector('.plant').classList.toggle('on',s.state==='Productive')
  $('state').textContent=s.state;$('temp').textContent=s.temperature.toFixed(1)+' °C'
  $('alarm').textContent=s.alarm;$('count').textContent=s.finished+' / '+s.target+' packed'
  $('progress').max=s.target;$('progress').value=s.finished
@@ -79,8 +75,9 @@ async function update(action){
    s=data
   }else if(action)demo(settings(action));else tick()
   render()
- }catch(e){$('alarm').textContent=e.message;if(local&&e instanceof TypeError){$('state').textContent='Disconnected';document.querySelector('.plant').classList.remove('on')}}
+ }catch(e){$('alarm').textContent=e.message;if(local&&e instanceof TypeError){$('state').textContent='Disconnected';document.querySelector('.factory').classList.toggle('on',s.state==='Productive');document.querySelector('.plant').classList.remove('on')}}
 }
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>update(b.dataset.c))
 if(!local)reset(settings('reset'))
 update();setInterval(()=>update(),1000)
+
