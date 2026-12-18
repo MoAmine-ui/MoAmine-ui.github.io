@@ -15,10 +15,10 @@ def page(key,title,content,version=0):
     links=''.join(f'<a href="{k}.html" class="{"active" if key==k else ""}">{name}</a>' for k,name in pages.items())
     file='game'+str(version) if version else key
     (root/(file+'.html')).write_text(f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · Amine Lotfi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · Mohamed Amin Ben Ameur</title>
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"></head>
 <body data-version="{version}"><header><nav><a class="brand" href="index.html">AL<span>.</span></a>{links}</nav></header>
-<main>{content}</main><footer>Amine Lotfi &nbsp; / &nbsp; Applied Mechatronics · SRH Berlin &nbsp; · &nbsp; 2026 &nbsp; <a href="{repo}">GitHub ↗</a></footer></body></html>""",encoding='utf8')
+<main>{content}</main><footer>Mohamed Amin Ben Ameur &nbsp; / &nbsp; Applied Mechatronics · SRH Berlin &nbsp; · &nbsp; 2026 &nbsp; <a href="{repo}">GitHub ↗</a></footer></body></html>""",encoding='utf8')
 
 def play(i):
     return 'game'+(str(i) if i else '')+'.html'
@@ -37,7 +37,7 @@ road="""<div class="road" aria-hidden="true"><div class="asphalt"></div><img src
 page('index','Advanced Programming',f"""
 <div class="hero"><div><small>SRH BERLIN &nbsp; / &nbsp; APPLIED MECHATRONICS &nbsp; / &nbsp; 2026</small>
 <h1>Advanced<br>Programming<span>.</span></h1>
-<p>I'm Amine Lotfi. I study how code controls moving systems, from a two-lane driving game to a four-stream assembly line.</p>
+<p>I'm Mohamed Amin Ben Ameur. I study how code controls moving systems, from a two-lane driving game to a four-stream assembly line.</p>
 <div class="actions"><a class="cta" href="game.html">Play the car game ↗</a><a href="line.html">Run the production line →</a></div></div>
 <div class="drawing"><img src="marker.svg" alt="Exploded drawing of the four marker components"><small>FIG. 01 &nbsp; / &nbsp; INK MARKER</small></div></div>
 <section id="projects"><small>01 / PRACTICAL WORK</small><h2>Featured projects</h2><div class="duo">

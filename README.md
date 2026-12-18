@@ -1,6 +1,6 @@
 # MoAmine-ui.github.io
 
-[Open Amine Lotfi’s engineering portfolio](https://moamine-ui.github.io/) · [Local HMI capture](evidence/hmi.png) · [Verification status](PROJECT_STATUS.md)
+[Open Mohamed Amin Ben Ameur’s engineering portfolio](https://moamine-ui.github.io/) · [Local HMI capture](evidence/hmi.png) · [Verification status](PROJECT_STATUS.md)
 
 ## Run the Python line on Windows
 
