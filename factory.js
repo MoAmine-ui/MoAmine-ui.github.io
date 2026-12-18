@@ -16,12 +16,12 @@ function drawMachine(now){
  const t=Math.min(1,(now-time)/950),run=previous?.state==='Productive'
  const steel='#54737c',mint='#8be4c4',orange='#ff9861'
  function box(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h)}
- function text(s,x,y,c='white'){g.fillStyle=c;g.font='bold 17px Arial';g.textAlign='center';g.fillText(s,x,y)}
+ function text(s,x,y,c='white'){g.fillStyle=c;g.font='bold 16px Arial';g.textAlign='center';g.fillText(s,x,y)}
  function belt(x,y,w){box(x,y-8,w,16,steel);for(let n=4;n<w-2;n+=14)box(x+n,y-5,3,10,'#274951')}
- function bottle(x,y){box(x-10,y-14,20,32,mint);box(x-6,y-21,12,8,mint);box(x-7,y-24,14,5,orange);box(x-10,y-3,20,10,'#276769')}
+ function marker(x,y){box(x-5,y-21,10,42,'#e6f4eb');box(x-6,y-22,12,12,orange);box(x-5,y+14,10,6,mint);box(x-2,y-6,4,16,'#184955')}
  g.clearRect(0,0,940,278)
- for(const [i,name] of ['Body','Lid','Gasket','Loop'].entries()){
-  const y=61+i*55;text(name,47,y+5);belt(90,y,290)
+ for(const [i,name] of ['Barrel','Reservoir','Tip','Cap'].entries()){
+  const y=61+i*55;text(name,45,y+5);belt(90,y,290)
   box(202,y-17,8,34,steel);box(231,y-17,8,34,steel);box(210,y-15,21,3,mint)
   if(run&&change.feeds?.[i]&&t<.62){
    const bad=!change.passed[i],x=95+Math.min(bad?125:268,t*440),dy=bad?Math.max(0,t-.3)*74:0
@@ -30,7 +30,7 @@ function drawMachine(now){
   for(let n=0;n<5;n++)box(279+n*16,y-10,12,20,n<(previous?.levels[name]||0)?mint:'#335860')
  }
  box(382,55,14,178,steel);belt(394,144,518)
- for(const [x,name] of [[220,'QC'],[318,'Buffer'],[459,'Assembly'],[628,'Seal test'],[793,'Packing']])text(name,x,24,mint)
+ for(const [x,name] of [[220,'QC'],[318,'Buffer'],[459,'Assembly'],[628,'Write test'],[793,'Packing']])text(name,x,24,mint)
  for(const x of [459,628,793]){
   box(x-45,67,90,12,steel);box(x-45,79,9,92,steel);box(x+36,79,9,92,steel)
   box(x-6,79,12,run&&change.built&&t<1?26+15*Math.sin(t*6.28):22,mint)
@@ -39,7 +39,7 @@ function drawMachine(now){
   const px=450+t*455
   if(change.bad&&px>628)box(618,126+(t-.39)*170,20,32,orange)
   else if(px>793)box(px-15,113,30,30,'#efc084')
-  else bottle(px,123)
+  else marker(px,123)
  }
  text('Reject bin',628,262,orange);box(586,232,84,6,orange)
  text('Packed '+(previous?.finished||0),843,216)

@@ -1,8 +1,8 @@
 const $=id=>document.getElementById(id)
 const repo='https://github.com/MoAmine-ui/MoAmine-ui.github.io/'
 const local=location.hostname==='127.0.0.1' && location.port==='8765'
-const kinds=['Body','Lid','Gasket','Loop']
-const reasons=[['crack','dent','diameter'],['thread damage','diameter'],['deformation','thickness'],['tear','length'],['misaligned lid','missing component','leak']]
+const kinds=['Barrel','Reservoir','Tip','Cap']
+const reasons=[['crack','dent','diameter'],['underfill','uneven saturation'],['split nib','wrong width'],['cracked clip','poor fit'],['misaligned tip','interrupted ink flow','loose cap']]
 for(const k of [...kinds,'Assembly']){
  $('settings').insertAdjacentHTML('beforeend',`<label>${k} defect % <input type="number" min="0" max="100" value="${k==='Assembly'?8:9}" id="${k}"></label>`)
 }
@@ -31,8 +31,8 @@ function tick(){
  })
  if(kinds.every(k=>s.levels[k])){
   kinds.forEach(k=>s.levels[k]--);s.assembled++
-  if(random()<config.assembly){s.scrap++;log('B'+s.assembled+' rejected / '+defect(4))}
-  else{s.finished++;idle=0;log('B'+s.assembled+' packed')}
+  if(random()<config.assembly){s.scrap++;log('M'+s.assembled+' rejected / '+defect(4))}
+  else{s.finished++;idle=0;log('M'+s.assembled+' packed')}
  }
  if(s.finished===s.target){s.active=false;s.state='Standby';log('Target reached')}
  if(idle>=100){s.alarm='No output for 100 cycles';s.state='Unscheduled Downtime';idle=0;log(s.alarm)}

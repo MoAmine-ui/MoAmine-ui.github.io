@@ -24,7 +24,7 @@ class TelemetryWriter:
     def write(self, snapshot, stamp):
         query = urlencode(dict(org=env['INFLUX_ORG'],bucket=env['INFLUX_BUCKET'],precision='ns'))
         fields = ','.join(k+'='+json.dumps(snapshot[k]) for k in self.fields)
-        data = f'bottle,line=L01 {fields} {stamp}'.encode()
+        data = f'marker,line=L01 {fields} {stamp}'.encode()
         req = Request(env.get('INFLUX_URL','http://127.0.0.1:8086')+'/api/v2/write?'+query,
                       data,{'Authorization':'Token '+env['INFLUX_TOKEN'],'Content-Type':'text/plain'})
         with urlopen(req,timeout=3) as response:
@@ -59,7 +59,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
-        if self.path.split('?')[0] in ('/','/index.html','/app.js','/style.css','/game.html','/game1.html','/game2.html','/game3.html','/line.html','/homework.html','/docs.html','/versions.html','/play.js','/bottle.svg','/original/car.png','/original/otherCar.png','/site.css','/factory.js'):
+        if self.path.split('?')[0] in ('/','/index.html','/app.js','/style.css','/game.html','/game1.html','/game2.html','/game3.html','/line.html','/homework.html','/docs.html','/versions.html','/play.js','/marker.svg','/original/car.png','/original/otherCar.png','/site.css','/factory.js'):
             name = self.path.split('?')[0][1:] or 'line.html'
             kind = {'html':'text/html','js':'text/javascript','css':'text/css','png':'image/png','svg':'image/svg+xml'}[name.split('.')[-1]]
             return self.send((ROOT/name).read_bytes(),kind)
@@ -70,7 +70,7 @@ class Handler(BaseHTTPRequestHandler):
                 data = dict(line.snapshot(),telemetry=status)
             elif self.path == '/trace':
                 data = dict(batch=line.batch,components=[asdict(p) for p in line.parts],
-                            bottles=[asdict(b) for b in line.bottles])
+                            markers=[asdict(b) for b in line.markers])
             else:
                 return self.send_error(404)
         self.send(json.dumps(data).encode())

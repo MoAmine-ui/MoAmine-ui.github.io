@@ -11,7 +11,7 @@ def request(url, auth, body=None, media='application/json'):
 
 if __name__ == '__main__':
     bucket = env['INFLUX_BUCKET']
-    query = 'from(bucket: '+json.dumps(bucket)+') |> range(start: -2m) |> filter(fn: (r) => r._measurement == "bottle") |> last()'
+    query = 'from(bucket: '+json.dumps(bucket)+') |> range(start: -2m) |> filter(fn: (r) => r._measurement == "marker") |> last()'
     csv = request(env.get('INFLUX_URL','http://127.0.0.1:8086')+'/api/v2/query?'+urlencode({'org':env['INFLUX_ORG']}),
                   'Token '+env['INFLUX_TOKEN'],query.encode(),'application/vnd.flux')
     for key in TelemetryWriter.fields:
@@ -20,7 +20,7 @@ if __name__ == '__main__':
     print('InfluxDB returned all fields')
     auth = 'Basic '+base64.b64encode(('admin:'+env['GRAFANA_PASSWORD']).encode()).decode()
     api = 'http://127.0.0.1:3000/api/'
-    dash = json.loads(request(api+'dashboards/uid/bottle-line',auth))['dashboard']
+    dash = json.loads(request(api+'dashboards/uid/marker-line',auth))['dashboard']
     if len(dash['panels'])!=6:
         raise RuntimeError('Expected six panels')
     for panel in dash['panels']:

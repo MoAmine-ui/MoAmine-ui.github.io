@@ -1,7 +1,7 @@
 import unittest, json, os
 from pathlib import Path
 from unittest.mock import patch
-from line import ProductionLine, DEFECTS, PackagingStation, WaterBottle, Component
+from line import ProductionLine, DEFECTS, PackagingStation, InkMarker, Component
 from server import TelemetryWriter
 
 class Tests(unittest.TestCase):
@@ -16,26 +16,26 @@ class Tests(unittest.TestCase):
         m = self.make(500,target=100)
         self.assertEqual(len(m.shipped),100)
         self.assertEqual(m.state,'Standby')
-        self.assertEqual(len({x.serial for x in m.parts+m.bottles}),len(m.parts+m.bottles))
+        self.assertEqual(len({x.serial for x in m.parts+m.markers}),len(m.parts+m.markers))
         self.assertTrue(all(PackagingStation.accepts(b) for b in m.shipped))
-        self.assertEqual(len({p.serial for b in m.bottles for p in b.parts}),4*len(m.bottles))
+        self.assertEqual(len({p.serial for b in m.markers for p in b.parts}),4*len(m.markers))
 
     def test_missing_component_capacity_watchdog(self):
-        m = self.make(120,rates={'Lid':1},capacity=2)
-        self.assertEqual(len(m.bottles),0)
+        m = self.make(120,rates={'Reservoir':1},capacity=2)
+        self.assertEqual(len(m.markers),0)
         self.assertEqual(m.run,100)
         self.assertTrue(m.alarm)
-        self.assertEqual(m.snapshot()['levels'],dict(Body=2,Lid=0,Gasket=2,Loop=2))
-        self.assertTrue(all(p.reason in DEFECTS['Lid'] for p in m.parts if p.kind=='Lid'))
+        self.assertEqual(m.snapshot()['levels'],dict(Barrel=2,Reservoir=0,Tip=2,Cap=2))
+        self.assertTrue(all(p.reason in DEFECTS['Reservoir'] for p in m.parts if p.kind=='Reservoir'))
 
     def test_final_rejection(self):
         m = self.make(80,assembly=1)
         self.assertGreater(m.scrap,0)
         self.assertFalse(m.shipped)
-        self.assertTrue(all(b.reason for b in m.bottles))
-        parts = tuple(Component(k,k,'dent' if k=='Body' else '') for k in DEFECTS)
+        self.assertTrue(all(b.reason for b in m.markers))
+        parts = tuple(Component(k,k,'dent' if k=='Barrel' else '') for k in DEFECTS)
         for group in [parts,parts[:-1]]:
-            self.assertFalse(PackagingStation.accepts(WaterBottle('B',group,'')))
+            self.assertFalse(PackagingStation.accepts(InkMarker('M',group,'')))
 
     def test_stop_fault_recovery(self):
         m = self.make(10)
@@ -64,17 +64,17 @@ class Tests(unittest.TestCase):
 
     def test_repeatability(self):
         a,b = self.make(70),self.make(70)
-        self.assertEqual(a.bottles,b.bottles)
+        self.assertEqual(a.markers,b.markers)
         self.assertEqual(a.parts,b.parts)
         self.assertNotEqual(a.batch,b.batch)
 
     def test_limits(self):
-        for opts in [dict(target=0),dict(capacity=0),dict(assembly=2),dict(rates={'Lid':-1})]:
+        for opts in [dict(target=0),dict(capacity=0),dict(assembly=2),dict(rates={'Reservoir':-1})]:
             with self.assertRaises(ValueError):
                 ProductionLine(**opts)
 
     def test_config(self):
-        files = [Path('compose.yaml'),*Path('monitoring').rglob('*.yaml'),Path('monitoring/bottle.json')]
+        files = [Path('compose.yaml'),*Path('monitoring').rglob('*.yaml'),Path('monitoring/marker.json')]
         db,_,_,dash = [json.loads(p.read_text()) for p in files]
         self.assertEqual(set(db['services']),{'grafana','influxdb'})
         self.assertEqual(len(dash['panels']),6)

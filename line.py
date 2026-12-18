@@ -5,9 +5,9 @@ from collections import deque
 from random import Random
 from uuid import uuid4
 
-DEFECTS = dict(Body=['crack','dent','diameter'], Lid=['thread damage','diameter'],
-               Gasket=['deformation','thickness'], Loop=['tear','length'])
-FINAL = ['misaligned lid','missing component','leak']
+DEFECTS = dict(Barrel=['crack','dent','diameter'], Reservoir=['underfill','uneven saturation'],
+               Tip=['split nib','wrong width'], Cap=['cracked clip','poor fit'])
+FINAL = ['misaligned tip','interrupted ink flow','loose cap']
 class Quality(str, Enum):
     GOOD = 'accepted'
     BAD = 'rejected'
@@ -23,7 +23,7 @@ class Component:
         return Quality.BAD if self.reason else Quality.GOOD
 
 @dataclass(frozen=True)
-class WaterBottle:
+class InkMarker:
     serial: str
     parts: tuple
     reason: str
@@ -49,14 +49,14 @@ class AssemblyStation:
             return None
         parts = tuple(m.buffer.popleft() for m in makers.values())
         reason = rng.choice(FINAL) if rng.random() < rate else ''
-        return WaterBottle(serial, parts, reason)
+        return InkMarker(serial, parts, reason)
 
 class PackagingStation:
     @staticmethod
-    def accepts(bottle):
-        return (not bottle.reason and len(bottle.parts) == 4
-                and {p.kind for p in bottle.parts} == set(DEFECTS)
-                and all(p.quality == Quality.GOOD for p in bottle.parts))
+    def accepts(marker):
+        return (not marker.reason and len(marker.parts) == 4
+                and {p.kind for p in marker.parts} == set(DEFECTS)
+                and all(p.quality == Quality.GOOD for p in marker.parts))
 
 class ProductionLine:
     def __init__(self, target=40, seed=7, rates=None, assembly=.08, capacity=5):
@@ -69,7 +69,7 @@ class ProductionLine:
         self.batch = uuid4().hex
         self.makers = {k:ComponentMaker(k,v,capacity) for k,v in rates.items()}
         self.capacity = capacity
-        self.parts, self.bottles, self.shipped = [], [], []
+        self.parts, self.markers, self.shipped = [], [], []
         self.planned = self.run = self.bad = self.scrap = 0
         self.temp, self.state, self.alarm = 22., 'Standby', ''
         self.events = deque(['Ready for production'],maxlen=60)
@@ -111,10 +111,10 @@ class ProductionLine:
                 if part.reason:
                     self.bad += 1
                     self.log(f'{part.serial} {part.kind} rejected / {part.reason}')
-        b = AssemblyStation.assemble(self.makers,f'B{len(self.bottles)+1:06}',self.rng,self.rate)
+        b = AssemblyStation.assemble(self.makers,f'M{len(self.markers)+1:06}',self.rng,self.rate)
         self.idle += 1
         if b:
-            self.bottles.append(b)
+            self.markers.append(b)
             if PackagingStation.accepts(b):
                 self.shipped.append(b)
                 self.idle = 0
@@ -131,7 +131,7 @@ class ProductionLine:
             self.idle = 0
 
     def snapshot(self):
-        n = len(self.bottles)
+        n = len(self.markers)
         a = self.run / max(1,self.planned)
         p = n / max(1,self.run)
         q = len(self.shipped) / max(1,n)

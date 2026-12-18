@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 220" role="img" aria-label="Exploded bottle drawing with lid, loop, gasket and body"><g fill="none" stroke="#154d50" stroke-width="2">
-<path stroke-dasharray="4 5" d="M140 8V212"/><path fill="#86d7c4" d="M102 32V17Q140 3 178 17V32Q140 46 102 32Z"/><ellipse cx="140" cy="17" rx="38" ry="7"/>
-<path stroke-width="7" stroke="#ef683d" d="M173 55C235 21 219 84 172 60"/><ellipse cx="140" cy="57" rx="39" ry="7"/>
-<ellipse stroke-width="5" cx="140" cy="81" rx="32" ry="5"/>
-<path fill="#c6ebe1" d="M109 106h62v16q18 8 18 23v49q-49 21-98 0v-49q0-15 18-23Z"/><ellipse cx="140" cy="106" rx="31" ry="6"/><path d="M109 114q31 10 62 0M91 145q49 18 98 0M100 149v41"/>
-<path stroke-width="1" d="M178 23h64M210 56h32M173 81h69M189 161h53"/></g><g font-family="monospace" font-size="12" fill="#16383c"><text x="250" y="27">01 Lid</text><text x="250" y="60">02 Loop</text><text x="250" y="85">03 Gasket</text><text x="250" y="165">04 Body</text></g></svg>

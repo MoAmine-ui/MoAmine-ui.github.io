@@ -14,8 +14,8 @@ Open http://127.0.0.1:8765/ in Chrome. The label must say Python. Use Ctrl+C in 
 
 1. Choose target 12 and expand Batch settings. Reset & apply starts a fresh batch in standby. All connected local tabs share one machine.
 2. Start, wait a few seconds and press Stop. Production halts but planned time continues. Start resumes. Simulate fault blocks production, Start and Reset. Clear fault returns to Standby. Start again explicitly.
-3. Export batch trace before resetting. Each batch UUID scopes its serial numbers. Match a bottle’s parts with the components array. Rejection reasons are retained there, including after the 60-event screen log rolls over.
-4. Force Lid to 100% and reset. Other buffers fill to five. No assembly is possible. After 100 unsuccessful productive cycles the watchdog trips. Clear, restore Lid to 9%, reset and restart. Assembly at 100% instead exercises final rejection.
+3. Export batch trace before resetting. Each batch UUID scopes its serial numbers. Match a marker’s parts with the components array. Rejection reasons are retained there, including after the 60-event screen log rolls over.
+4. Force Reservoir to 100% and reset. Other buffers fill to five. No assembly is possible. After 100 unsuccessful productive cycles the watchdog trips. Clear, restore Reservoir to 9%, reset and restart. Assembly at 100% instead exercises final rejection.
 
 ## Historian and dashboard on Windows
 
@@ -31,7 +31,7 @@ Docker Desktop with Linux containers and Compose v2 is required for this section
 
 Run setup_env.py once. It creates private random values from .env.example and refuses to replace an existing .env. Keep .env out of Git and screenshots. The initial database and Grafana credentials persist in named volumes. Editing .env later does not rotate them. This is a local classroom configuration with a shared bootstrap token. Use separate restricted read and write tokens, TLS and authenticated gateways in a real deployment.
 
-Start the HMI and wait for Writing / HTTP 204. Open http://127.0.0.1:3000/d/bottle-line and sign in as admin with GRAFANA_PASSWORD from .env. Select the last 15 minutes. In a second PowerShell window in this folder run
+Start the HMI and wait for Writing / HTTP 204. Open http://127.0.0.1:3000/d/marker-line and sign in as admin with GRAFANA_PASSWORD from .env. Select the last 15 minutes. In a second PowerShell window in this folder run
 
     python verify_live.py
 

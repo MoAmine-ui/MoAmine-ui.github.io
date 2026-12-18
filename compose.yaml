@@ -37,7 +37,7 @@
         "graf:/var/lib/grafana",
         "./monitoring/datasources:/etc/grafana/provisioning/datasources:ro",
         "./monitoring/dashboards:/etc/grafana/provisioning/dashboards:ro",
-        "./monitoring/bottle.json:/opt/bottle/bottle.json:ro"
+        "./monitoring/marker.json:/opt/marker/marker.json:ro"
       ],
       "environment": {
         "GF_SECURITY_ADMIN_PASSWORD": "${GRAFANA_PASSWORD:?Set GRAFANA_PASSWORD in .env}",
